@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum GoalPeriod {
+  MONTH
+  YEAR
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  name         String
+  email        String      @unique
+  passwordHash String
+  position     String?
+  avatar       String?
+  role         Role        @default(MEMBER)
+  createdAt    DateTime    @default(now())
+  teams        Team[]      @relation("TeamMembers")
+  ownedProjects Project[]  @relation("ProjectOwner")
+  createdTasks Task[]      @relation("TaskCreator")
+  tasks        Task[]      @relation("TaskAssignees")
+  goals        Goal[]
+  activities   Activity[]
+}
+
+model Team {
+  id        Int       @id @default(autoincrement())
+  name      String
+  createdAt DateTime  @default(now())
+  members   User[]    @relation("TeamMembers")
+  projects  Project[]
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  teamId    Int?
+  team      Team?    @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  ownerId   Int
+  owner     User     @relation("ProjectOwner", fields: [ownerId], references: [id])
+  tasks     Task[]
+}
+
+model Task {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String?
+  status      TaskStatus  @default(TODO)
+  priority    Priority    @default(MEDIUM)
+  date        DateTime
+  startTime   String?
+  endTime     String?
+  completedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  projectId   Int?
+  project     Project?    @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  creatorId   Int
+  creator     User        @relation("TaskCreator", fields: [creatorId], references: [id])
+  assignees   User[]      @relation("TaskAssignees")
+  activities  Activity[]
+
+  @@index([date])
+  @@index([status])
+}
+
+model Goal {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?
+  period      GoalPeriod
+  year        Int
+  month       Int?
+  done        Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  userId      Int
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, year])
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  action    String
+  message   String
+  createdAt DateTime @default(now())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    Int?
+  task      Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+}
