@@ -1,0 +1,80 @@
+@import "tailwindcss" important;
+@import "ant-design-vue/dist/reset.css" layer(base);
+@import "@fontsource-variable/geist";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #593bf2;
+  --color-primary-50: #f3f0ff;
+  --color-primary-100: #e9e4fe;
+  --color-primary-200: #d4cafd;
+  --color-ink: #1d1b28;
+  --color-muted: #625f6e;
+  --color-accent: #ff692e;
+  --color-line: #ececf1;
+  --color-canvas: #f7f7f9;
+
+  --color-pastel-violet: #f3f0ff;
+  --color-pastel-lime: #f4f7e8;
+  --color-pastel-sky: #eaf6fb;
+  --color-pastel-peach: #fff3ec;
+
+  --radius-card: 12px;
+}
+
+.ant-btn.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ant-btn svg,
+.ant-input-prefix svg,
+.ant-input-suffix svg {
+  display: inline-block;
+}
+
+.ant-btn-group > .ant-btn.ant-btn {
+  padding-inline: 10px;
+}
+
+.ant-segmented .ant-segmented-item-label {
+  padding-inline: 14px;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased font-sans;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d5dd transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d5dd;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b7c3;
+}
