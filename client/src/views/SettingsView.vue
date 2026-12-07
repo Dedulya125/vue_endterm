@@ -15,7 +15,6 @@ const auth = useAuthStore()
 const workspace = useWorkspaceStore()
 const account = useRequest(authApi.me)
 
-const profileRef = ref()
 const profile = reactive({ name: '', email: '', position: '' })
 const savingProfile = ref(false)
 
@@ -98,7 +97,18 @@ async function savePassword() {
 <template>
   <page-header title="Settings" />
 
-  <async-state :loading="account.loading.value" :error="account.error.value" :ready="!!account.data.value" :rows="8" @retry="account.run().then(fill).catch(() => {})">
+  <async-state
+    :loading="account.loading.value"
+    :error="account.error.value"
+    :ready="!!account.data.value"
+    :rows="8"
+    @retry="
+      account
+        .run()
+        .then(fill)
+        .catch(() => {})
+    "
+  >
     <div v-if="account.data.value" class="flex max-w-[760px] flex-col gap-5">
       <base-card title="Profile" :icon="UserRound">
         <div class="mb-6 flex items-center gap-4">
@@ -108,7 +118,7 @@ async function savePassword() {
             <p class="m-0 text-sm text-muted">{{ profile.position || 'No position yet' }}</p>
           </div>
         </div>
-        <a-form ref="profileRef" :model="profile" :rules="profileRules" layout="vertical" @finish="saveProfile">
+        <a-form :model="profile" :rules="profileRules" layout="vertical" @finish="saveProfile">
           <div class="grid gap-x-4 md:grid-cols-2">
             <a-form-item label="Full name" name="name">
               <a-input v-model:value="profile.name" />

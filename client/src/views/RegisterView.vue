@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import { useAuthStore } from '@/store/auth'
@@ -9,19 +9,6 @@ const router = useRouter()
 const formRef = ref()
 const error = ref('')
 const form = reactive({ name: '', email: '', position: '', password: '', confirm: '', agree: false })
-
-const strength = computed(() => {
-  const value = form.password
-  let score = 0
-  if (value.length >= 8) score++
-  if (/\d/.test(value)) score++
-  if (/[^A-Za-z0-9]/.test(value)) score++
-  return {
-    percent: value ? Math.round((Math.max(score, 1) / 3) * 100) : 0,
-    label: ['Weak', 'Weak', 'Good', 'Strong'][score],
-    color: ['#F04438', '#F04438', '#593BF2', '#12B76A'][score],
-  }
-})
 
 const rules = {
   name: [
@@ -83,10 +70,6 @@ async function submit() {
     </a-form-item>
     <a-form-item label="Password" name="password">
       <a-input-password v-model:value="form.password" placeholder="At least 6 characters" autocomplete="new-password" />
-      <div v-if="form.password" class="mt-2 flex items-center gap-3">
-        <a-progress :percent="strength.percent" :show-info="false" :stroke-color="strength.color" size="small" class="m-0 flex-1" />
-        <span class="w-16 text-right text-xs" :style="{ color: strength.color }">{{ strength.label }}</span>
-      </div>
     </a-form-item>
     <a-form-item label="Confirm password" name="confirm" :dependencies="['password']">
       <a-input-password v-model:value="form.confirm" placeholder="Repeat the password" autocomplete="new-password" />

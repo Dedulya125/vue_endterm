@@ -2,8 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { message } from 'ant-design-vue'
 import { useAuthStore } from '@/store/auth'
 
-const today = () => new Date().toLocaleDateString('en-CA')
-
 const routes = [
   {
     path: '/login',
@@ -35,9 +33,6 @@ const routes = [
         name: 'calendar',
         component: () => import('@/views/my-tasks/CalendarTab.vue'),
         meta: { title: 'Calendar', tab: 'calendar' },
-        beforeEnter: (to) => {
-          if (to.params.date && !/^\d{4}-\d{2}-\d{2}$/.test(to.params.date)) return { name: 'calendar' }
-        },
       },
     ],
   },
@@ -46,9 +41,6 @@ const routes = [
     name: 'day',
     component: () => import('@/views/DayView.vue'),
     meta: { title: 'Day' },
-    beforeEnter: (to) => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(to.params.date)) return { name: 'day', params: { date: today() } }
-    },
   },
   {
     path: '/tasks/:id(\\d+)',
@@ -100,7 +92,7 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior: (to, from, saved) => saved ?? (to.path === from.path ? undefined : { top: 0 }),
+  scrollBehavior: (to, from) => (to.path === from.path ? false : { top: 0 }),
 })
 
 router.beforeEach(async (to, from) => {

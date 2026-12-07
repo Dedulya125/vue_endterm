@@ -34,27 +34,28 @@ const empty = () => ({
 const form = reactive(empty())
 const isEdit = computed(() => !!props.task)
 
-watch(open, (value) => {
-  if (!value) return
+function fromTask(task) {
+  return {
+    title: task.title,
+    description: task.description ?? '',
+    status: task.status,
+    priority: task.priority,
+    date: task.date,
+    startTime: task.startTime,
+    endTime: task.endTime,
+    projectId: task.project?.id ?? null,
+    assigneeIds: task.assignees.map((user) => user.id),
+  }
+}
+
+watch(open, (isOpen) => {
+  if (!isOpen) return
   workspace.load()
-  const source = props.task
-  Object.assign(
-    form,
-    empty(),
-    source
-      ? {
-          title: source.title,
-          description: source.description ?? '',
-          status: source.status,
-          priority: source.priority,
-          date: source.date,
-          startTime: source.startTime,
-          endTime: source.endTime,
-          projectId: source.project?.id ?? null,
-          assigneeIds: source.assignees.map((user) => user.id),
-        }
-      : props.defaults,
-  )
+  if (props.task) {
+    Object.assign(form, fromTask(props.task))
+  } else {
+    Object.assign(form, empty(), props.defaults)
+  }
   formRef.value?.clearValidate()
 })
 
@@ -140,13 +141,7 @@ function userFilter(input, option) {
         </a-form-item>
       </div>
       <a-form-item label="Assignees" name="assigneeIds" extra="Leave empty to assign it to yourself">
-        <a-select
-          v-model:value="form.assigneeIds"
-          mode="multiple"
-          :options="workspace.options.users"
-          :filter-option="userFilter"
-          placeholder="Choose people"
-        />
+        <a-select v-model:value="form.assigneeIds" mode="multiple" :options="workspace.options.users" :filter-option="userFilter" placeholder="Choose people" />
       </a-form-item>
     </a-form>
   </a-modal>
