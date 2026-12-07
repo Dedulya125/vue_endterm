@@ -1,5 +1,5 @@
 <script setup>
-import { onActivated, onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { message } from 'ant-design-vue'
 import { Plus } from 'lucide-vue-next'
 import { tasksApi } from '@/actions/api'
@@ -18,17 +18,10 @@ const { data, loading, error, run } = useRequest(tasksApi.board)
 const { filters, applied, activeCount, reset } = useQueryFilters({ search: '', priority: '', projectId: 0, mine: '1' })
 const dragging = ref(null)
 const over = ref(null)
-const seen = ref(-1)
 
-const load = () => {
-  seen.value = tasks.revision
-  return run({ ...applied.value }).catch(() => {})
-}
+const load = () => run({ ...applied.value }).catch(() => {})
 
 onMounted(load)
-onActivated(() => {
-  if (seen.value !== tasks.revision) load()
-})
 watch(applied, load)
 watch(() => tasks.revision, load)
 
@@ -85,7 +78,10 @@ async function onDrop(column) {
             <span class="rounded-full bg-white px-2 text-xs font-medium text-muted">{{ column.count }}</span>
           </span>
           <a-tooltip title="Add task">
-            <button class="grid size-7 place-items-center rounded-md border-0 bg-transparent text-muted hover:bg-white" @click="taskModal.create({ status: column.key })">
+            <button
+              class="grid size-7 place-items-center rounded-md border-0 bg-transparent text-muted hover:bg-white"
+              @click="taskModal.create({ status: column.key })"
+            >
               <plus :size="16" />
             </button>
           </a-tooltip>

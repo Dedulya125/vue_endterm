@@ -1,5 +1,5 @@
 <script setup>
-import { computed, h } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { CalendarDays, LayoutDashboard, List, Plus, Share2, SquareKanban } from 'lucide-vue-next'
 import PageHeader from '@/components/ui/PageHeader.vue'
@@ -23,7 +23,6 @@ const tabs = [
 ]
 
 const active = computed(() => route.meta.tab ?? 'overview')
-const tabLabel = (tab) => () => h('span', { class: 'flex items-center gap-1.5' }, [h(tab.icon, { size: 15 }), tab.label])
 
 function newTask() {
   taskModal.create(route.params.date ? { date: route.params.date } : {})
@@ -39,18 +38,22 @@ function newTask() {
   </page-header>
 
   <div class="mb-5 flex items-end justify-between border-b border-line">
-    <a-tabs :active-key="active" class="[&_.ant-tabs-nav]:m-0 [&_.ant-tabs-nav]:before:border-0 [&_.ant-tabs-tab]:px-0.5 [&_.ant-tabs-tab]:py-2.5 [&_.ant-tabs-tab]:text-muted" @change="(key) => router.push(tabs.find((t) => t.key === key).to)">
-      <a-tab-pane v-for="tab in tabs" :key="tab.key" :tab="tabLabel(tab)" />
+    <a-tabs
+      :active-key="active"
+      class="[&_.ant-tabs-nav]:m-0 [&_.ant-tabs-nav]:before:border-0 [&_.ant-tabs-tab]:px-0.5 [&_.ant-tabs-tab]:py-2.5 [&_.ant-tabs-tab]:text-muted"
+      @change="(key) => router.push(tabs.find((t) => t.key === key).to)"
+    >
+      <a-tab-pane v-for="tab in tabs" :key="tab.key">
+        <template #tab>
+          <span class="flex items-center gap-1.5"><component :is="tab.icon" :size="15" /> {{ tab.label }}</span>
+        </template>
+      </a-tab-pane>
     </a-tabs>
     <span v-if="auth.user" class="mb-2.5 hidden items-center gap-2 text-sm text-muted md:flex">
       <user-avatar :user="auth.user" :size="22" :tooltip="false" /> Tasks assigned to me
     </span>
   </div>
 
-  <router-view v-slot="{ Component }">
-    <keep-alive :include="['OverviewTab', 'BoardTab']">
-      <component :is="Component" />
-    </keep-alive>
-  </router-view>
+  <router-view />
   <task-form-modal v-model:open="taskModal.open" :task="taskModal.task" :defaults="taskModal.defaults" />
 </template>

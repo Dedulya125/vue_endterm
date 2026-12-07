@@ -1,10 +1,6 @@
 <script setup>
-import { computed, defineAsyncComponent, onActivated, onDeactivated, ref } from 'vue'
-
-const ApexChart = defineAsyncComponent({
-  loader: () => import('vue3-apexcharts'),
-  delay: 0,
-})
+import { computed } from 'vue'
+import ApexChart from 'vue3-apexcharts'
 
 const props = defineProps({
   type: { type: String, required: true },
@@ -14,17 +10,6 @@ const props = defineProps({
   colors: { type: Array, default: () => [] },
   height: { type: [Number, String], default: 260 },
   legend: { type: Boolean, default: false },
-})
-
-const renderKey = ref(0)
-let hidden = false
-
-onDeactivated(() => {
-  hidden = true
-})
-onActivated(() => {
-  if (hidden) renderKey.value++
-  hidden = false
 })
 
 const font = '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
@@ -41,7 +26,14 @@ const options = computed(() => {
     },
     colors: props.colors.length ? props.colors : props.series.map((s) => s.color).filter(Boolean),
     dataLabels: { enabled: false },
-    legend: { show: props.legend, position: 'top', horizontalAlign: 'left', fontSize: '13px', markers: { size: 5, shape: 'square' }, labels: { colors: '#625F6E' } },
+    legend: {
+      show: props.legend,
+      position: 'top',
+      horizontalAlign: 'left',
+      fontSize: '13px',
+      markers: { size: 5, shape: 'square' },
+      labels: { colors: '#625F6E' },
+    },
     tooltip: { theme: 'light', style: { fontFamily: font } },
     states: { hover: { filter: { type: 'none' } }, active: { filter: { type: 'none' } } },
   }
@@ -86,12 +78,7 @@ const options = computed(() => {
 
 <template>
   <div class="relative">
-    <suspense>
-      <apex-chart :key="renderKey" :type="type" :height="height" :series="series" :options="options" />
-      <template #fallback>
-        <div class="animate-pulse rounded-lg bg-canvas" :style="{ height: `${height}px` }" />
-      </template>
-    </suspense>
+    <apex-chart :type="type" :height="height" :series="series" :options="options" />
     <slot />
   </div>
 </template>

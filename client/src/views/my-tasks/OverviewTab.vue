@@ -1,5 +1,5 @@
 <script setup>
-import { onActivated, onMounted, ref, watch } from 'vue'
+import { onMounted, watch } from 'vue'
 import { Activity, ChartLine, ChartPie, CircleCheck, CircleDot } from 'lucide-vue-next'
 import { statsApi } from '@/actions/api'
 import { useRequest } from '@/composables/useRequest'
@@ -11,18 +11,10 @@ import { useTasksStore } from '@/store/tasks'
 
 const tasks = useTasksStore()
 const { data, loading, error, run } = useRequest(statsApi.overview)
-const seen = ref(-1)
+const load = () => run().catch(() => {})
 
-function refresh() {
-  seen.value = tasks.revision
-  run().catch(() => {})
-}
-
-onMounted(refresh)
-onActivated(() => {
-  if (seen.value !== tasks.revision) refresh()
-})
-watch(() => tasks.revision, refresh)
+onMounted(load)
+watch(() => tasks.revision, load)
 </script>
 
 <template>
@@ -64,7 +56,13 @@ watch(() => tasks.revision, refresh)
         <base-card title="Completed this week" :icon="CircleCheck">
           <p class="m-0 text-2xl font-semibold text-ink">{{ data.completedWeek.totalLabel }}</p>
           <p class="m-0 text-xs text-muted">Tasks finished in the last 7 days</p>
-          <base-chart type="bar" :series="[{ name: 'Tasks', data: data.completedWeek.data }]" :categories="data.completedWeek.categories" :colors="['#593BF2']" :height="190" />
+          <base-chart
+            type="bar"
+            :series="[{ name: 'Tasks', data: data.completedWeek.data }]"
+            :categories="data.completedWeek.categories"
+            :colors="['#593BF2']"
+            :height="190"
+          />
         </base-card>
 
         <base-card title="Task completed by assignee" :icon="ChartPie">
