@@ -1,46 +1,52 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+const PAGING_KEYS = ['page', 'pageSize', 'sort', 'order']
+
 export function useQueryFilters(defaults) {
   const route = useRoute()
   const router = useRouter()
+  const keys = Object.keys(defaults)
 
   function fromUrl(key) {
-    const raw = route.query[key]
-    if (raw === undefined) return defaults[key]
-    return typeof defaults[key] === 'number' ? Number(raw) : raw
+    const value = route.query[key]
+    if (value === undefined) return defaults[key]
+    return typeof defaults[key] === 'number' ? Number(value) : value
   }
 
-  const filters = reactive(Object.fromEntries(Object.keys(defaults).map((key) => [key, fromUrl(key)])))
+  const filters = reactive({})
+  for (const key of keys) filters[key] = fromUrl(key)
+
   const applied = ref({ ...filters })
-  let timer
 
-  const activeCount = computed(
-    () => Object.keys(defaults).filter((key) => !['page', 'sort', 'order'].includes(key) && applied.value[key] !== defaults[key]).length,
-  )
+  const activeCount = computed(() => keys.filter((key) => !PAGING_KEYS.includes(key) && applied.value[key] !== defaults[key]).length)
 
-  function apply() {
-    applied.value = { ...filters }
+  function saveToUrl() {
     const query = { ...route.query }
-    for (const key of Object.keys(defaults)) {
+    for (const key of keys) {
       if (filters[key] === defaults[key] || filters[key] === '') delete query[key]
       else query[key] = String(filters[key])
     }
     router.replace({ query })
   }
 
-  watch(
-    () => ({ ...filters }),
-    (next, prev) => {
-      clearTimeout(timer)
-      if ('page' in next && next.page === prev.page && next.page !== 1) {
-        filters.page = 1
-        return
-      }
-      if (next.search !== prev.search) timer = setTimeout(apply, 350)
-      else apply()
-    },
-  )
+  function apply() {
+    const filterChanged = keys.some((key) => !PAGING_KEYS.includes(key) && filters[key] !== applied.value[key])
+    if (filterChanged && 'page' in filters) filters.page = 1
+
+    const nothingChanged = keys.every((key) => filters[key] === applied.value[key])
+    if (nothingChanged) return
+
+    applied.value = { ...filters }
+    saveToUrl()
+  }
+
+  let timer
+  watch(filters, () => {
+    clearTimeout(timer)
+    const delay = filters.search !== applied.value.search ? 350 : 0
+    timer = setTimeout(apply, delay)
+  })
 
   function reset() {
     Object.assign(filters, defaults)

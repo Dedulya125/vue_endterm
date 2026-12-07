@@ -3,24 +3,22 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { Search } from 'lucide-vue-next'
 import { tasksApi } from '@/actions/api'
-import { useDebouncedRef } from '@/composables/useDebouncedRef'
 import { useRequest } from '@/composables/useRequest'
 import StatusTag from '@/components/ui/StatusTag.vue'
 
 const router = useRouter()
 const input = ref('')
-const query = useDebouncedRef('', 300)
 const open = ref(false)
 const inputRef = ref()
 const { data, loading, error, run } = useRequest((search) => tasksApi.list({ search, pageSize: 6, sort: 'date', order: 'desc' }))
 
-watch(input, (value) => {
-  query.value = value.trim()
-  open.value = !!value.trim()
-})
+let timer
 
-watch(query, (value) => {
-  if (value.length >= 2) run(value).catch(() => {})
+watch(input, (value) => {
+  const search = value.trim()
+  open.value = search.length > 0
+  clearTimeout(timer)
+  if (search.length >= 2) timer = setTimeout(() => run(search).catch(() => {}), 300)
 })
 
 function choose(task) {
@@ -66,7 +64,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       v-if="open"
       class="absolute top-[calc(100%+6px)] left-0 z-50 w-[420px] rounded-xl border border-line bg-white p-2 shadow-[0_12px_32px_rgba(29,27,40,0.12)]"
     >
-      <p v-if="query.length < 2" class="m-0 px-3 py-2 text-sm text-muted">Type at least 2 characters</p>
+      <p v-if="input.trim().length < 2" class="m-0 px-3 py-2 text-sm text-muted">Type at least 2 characters</p>
       <a-spin v-else :spinning="loading" size="small">
         <p v-if="error" class="m-0 px-3 py-2 text-sm text-[#F04438]">{{ error.message }}</p>
         <p v-else-if="data && !data.items.length" class="m-0 px-3 py-2 text-sm text-muted">No tasks found</p>

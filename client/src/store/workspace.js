@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { message } from 'ant-design-vue'
 import { projectsApi } from '@/actions/api'
 
 export const useWorkspaceStore = defineStore('workspace', {
@@ -8,24 +9,19 @@ export const useWorkspaceStore = defineStore('workspace', {
     options: { projects: [], users: [], statuses: [], priorities: [] },
     loaded: false,
     loading: false,
-    error: null,
   }),
-  getters: {
-    projectById: (state) => (id) => state.projects.find((project) => project.id === Number(id)),
-  },
   actions: {
     async load(force = false) {
       if (this.loaded && !force) return
       this.loading = true
-      this.error = null
       try {
         const [navigation, options] = await Promise.all([projectsApi.navigation(), projectsApi.options()])
         this.projects = navigation.projects
         this.teams = navigation.teams
         this.options = options
         this.loaded = true
-      } catch (error) {
-        this.error = error
+      } catch {
+        message.error('Could not load projects and teams')
       } finally {
         this.loading = false
       }
@@ -47,9 +43,6 @@ export const useWorkspaceStore = defineStore('workspace', {
     async removeTeam(id) {
       await projectsApi.removeTeam(id)
       await this.load(true)
-    },
-    reset() {
-      this.$reset()
     },
   },
 })
