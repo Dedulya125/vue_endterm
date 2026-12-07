@@ -38,6 +38,18 @@ watch(() => tasks.revision, load)
 
 const counts = computed(() => data.value?.statusCounts ?? [])
 
+const pagination = computed(() => {
+  if (!data.value) return false
+  return {
+    current: data.value.page,
+    pageSize: data.value.pageSize,
+    total: data.value.total,
+    showSizeChanger: true,
+    pageSizeOptions: ['10', '20', '50'],
+    showTotal: (total) => `${total} tasks`,
+  }
+})
+
 function onTableChange({ page, pageSize, sort, order }) {
   Object.assign(filters, { page: page ?? 1, pageSize: pageSize ?? 10, sort: sort ?? 'date', order: order ?? 'desc' })
 }
@@ -66,13 +78,7 @@ function onTableChange({ page, pageSize, sort, order }) {
       <task-filters v-model="filters" :fields="['search', 'status', 'priority', 'project']" :active-count="activeCount" @reset="reset" />
     </div>
     <async-state :loading="false" :error="error" @retry="load">
-      <task-table
-        :tasks="data?.items ?? []"
-        :loading="loading"
-        :sort="applied"
-        :pagination="data ? { current: data.page, pageSize: data.pageSize, total: data.total, showSizeChanger: true, pageSizeOptions: ['10', '20', '50'], showTotal: (total) => `${total} tasks` } : false"
-        @change="onTableChange"
-      />
+      <task-table :tasks="data?.items ?? []" :loading="loading" :sort="applied" :pagination="pagination" @change="onTableChange" />
     </async-state>
   </base-card>
 </template>

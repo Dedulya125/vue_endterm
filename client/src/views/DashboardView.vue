@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, watch } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { ListTodo, Plus, Share2 } from 'lucide-vue-next'
 import { statsApi, tasksApi } from '@/actions/api'
 import { useRequest } from '@/composables/useRequest'
@@ -56,6 +56,12 @@ watch(
   },
 )
 
+const pagination = computed(() => {
+  const data = list.data.value
+  if (!data) return false
+  return { current: data.page, pageSize: data.pageSize, total: data.total, showSizeChanger: false, size: 'small' }
+})
+
 function onTableChange({ page, sort, order }) {
   filters.page = page ?? 1
   filters.sort = sort ?? 'date'
@@ -75,7 +81,9 @@ function onTableChange({ page, sort, order }) {
     <div v-if="dashboard.data.value" class="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
       <div class="flex min-w-0 flex-col gap-5">
         <div class="grid gap-4 sm:grid-cols-2">
-          <stat-card v-for="card in dashboard.data.value.cards" :key="card.key" :item="card" :link="cardLinks[card.key]" />
+          <router-link v-for="card in dashboard.data.value.cards" :key="card.key" :to="cardLinks[card.key]" class="block hover:opacity-90">
+            <stat-card :item="card" />
+          </router-link>
         </div>
         <timeline-card :timeline="dashboard.data.value.timeline" />
       </div>
@@ -94,13 +102,7 @@ function onTableChange({ page, sort, order }) {
       <task-filters v-model="filters" :active-count="activeCount" @reset="reset" />
     </div>
     <async-state :loading="false" :error="list.error.value" @retry="loadList">
-      <task-table
-        :tasks="list.data.value?.items ?? []"
-        :loading="list.loading.value"
-        :sort="applied"
-        :pagination="list.data.value ? { current: list.data.value.page, pageSize: list.data.value.pageSize, total: list.data.value.total, showSizeChanger: false, size: 'small' } : false"
-        @change="onTableChange"
-      />
+      <task-table :tasks="list.data.value?.items ?? []" :loading="list.loading.value" :sort="applied" :pagination="pagination" @change="onTableChange" />
     </async-state>
   </base-card>
   <task-form-modal v-model:open="taskModal.open" :task="taskModal.task" :defaults="taskModal.defaults" />
