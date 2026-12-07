@@ -28,9 +28,7 @@ const features = [
       <div class="absolute -bottom-40 -left-20 size-[360px] rounded-full bg-[#7B3FF2] opacity-30 blur-[120px]" />
       <div class="relative max-w-[460px]">
         <logo-mark :size="64" />
-        <h2 class="mt-8 mb-3 text-[34px] leading-tight font-semibold text-white">
-          Plan, track and analyze your work in one place
-        </h2>
+        <h2 class="mt-8 mb-3 text-[34px] leading-tight font-semibold text-white">Plan, track and analyze your work in one place</h2>
         <p class="m-0 text-base text-white/60">A calm task dashboard for teams who like to see the whole week at once.</p>
         <ul class="mt-10 space-y-5 p-0">
           <li v-for="feature in features" :key="feature.title" class="flex list-none gap-4">

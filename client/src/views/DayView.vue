@@ -31,9 +31,15 @@ const go = (value) => router.push({ name: 'day', params: { date: value }, query:
 </script>
 
 <template>
-  <page-header :title="data?.label ?? 'Day'" :subtitle="data?.relative ? `${data.relative} · ${data.summary.total} tasks planned` : data ? `${data.summary.total} tasks planned` : ''">
+  <page-header
+    :title="data?.label ?? 'Day'"
+    :subtitle="data?.relative ? `${data.relative} · ${data.summary.total} tasks planned` : data ? `${data.summary.total} tasks planned` : ''"
+  >
     <template #before>
-      <router-link :to="{ name: 'calendar', params: { date: data?.week ?? date } }" class="mb-2 inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary">
+      <router-link
+        :to="{ name: 'calendar', params: { date: data?.week ?? date } }"
+        class="mb-2 inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary"
+      >
         <arrow-left :size="15" /> Back to week
       </router-link>
     </template>
@@ -67,7 +73,9 @@ const go = (value) => router.push({ name: 'day', params: { date: value }, query:
           <div class="flex items-center gap-4">
             <a-progress type="circle" :percent="data.summary.progress" :size="92" stroke-color="#593BF2" />
             <div class="flex flex-col gap-1 text-sm">
-              <span class="text-ink"><b>{{ data.summary.done }}</b> of {{ data.summary.total }} done</span>
+              <span class="text-ink"
+                ><b>{{ data.summary.done }}</b> of {{ data.summary.total }} done</span
+              >
               <span class="flex items-center gap-1 text-muted"><clock :size="14" /> {{ data.summary.scheduledLabel }} scheduled</span>
               <span v-if="data.summary.overdue" class="text-[#F04438]">{{ data.summary.overdue }} overdue</span>
             </div>
@@ -82,7 +90,13 @@ const go = (value) => router.push({ name: 'day', params: { date: value }, query:
                 </button>
                 <span class="text-muted">{{ item.count }}</span>
               </div>
-              <a-progress :percent="data.summary.total ? Math.round((item.count / data.summary.total) * 100) : 0" :show-info="false" :stroke-color="item.color" size="small" class="m-0" />
+              <a-progress
+                :percent="data.summary.total ? Math.round((item.count / data.summary.total) * 100) : 0"
+                :show-info="false"
+                :stroke-color="item.color"
+                size="small"
+                class="m-0"
+              />
             </div>
           </div>
         </base-card>

@@ -79,7 +79,10 @@ async function changeRole(user, role) {
             :value="record.role"
             :disabled="record.id === auth.user?.id"
             :loading="updating === record.id"
-            :options="[{ value: 'ADMIN', label: 'Admin' }, { value: 'MEMBER', label: 'Member' }]"
+            :options="[
+              { value: 'ADMIN', label: 'Admin' },
+              { value: 'MEMBER', label: 'Member' },
+            ]"
             class="w-full"
             @change="(role) => changeRole(record, role)"
           />

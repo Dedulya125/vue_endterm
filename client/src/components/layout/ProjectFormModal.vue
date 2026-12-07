@@ -51,18 +51,20 @@ async function submit() {
 </script>
 
 <template>
-  <a-modal v-model:open="open" :title="isEdit ? 'Edit project' : 'New project'" :ok-text="isEdit ? 'Save' : 'Create'" :confirm-loading="saving" destroy-on-close @ok="submit">
+  <a-modal
+    v-model:open="open"
+    :title="isEdit ? 'Edit project' : 'New project'"
+    :ok-text="isEdit ? 'Save' : 'Create'"
+    :confirm-loading="saving"
+    destroy-on-close
+    @ok="submit"
+  >
     <a-form ref="formRef" :model="form" :rules="rules" layout="vertical" class="pt-2">
       <a-form-item label="Name" name="name">
         <a-input v-model:value="form.name" v-focus:delay placeholder="Marketing website" />
       </a-form-item>
       <a-form-item label="Team" name="teamId">
-        <a-select
-          v-model:value="form.teamId"
-          allow-clear
-          placeholder="No team"
-          :options="workspace.teams.map((t) => ({ value: t.id, label: t.name }))"
-        />
+        <a-select v-model:value="form.teamId" allow-clear placeholder="No team" :options="workspace.teams.map((t) => ({ value: t.id, label: t.name }))" />
       </a-form-item>
     </a-form>
   </a-modal>

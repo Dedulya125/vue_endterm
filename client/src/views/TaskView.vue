@@ -85,24 +85,34 @@ function remove() {
           <base-card title="Details">
             <a-descriptions :column="1" size="small" :colon="false" :label-style="{ color: '#625F6E', width: '110px' }">
               <a-descriptions-item>
-                <template #label><span class="flex items-center gap-1.5"><calendar-days :size="14" /> Date</span></template>
+                <template #label
+                  ><span class="flex items-center gap-1.5"><calendar-days :size="14" /> Date</span></template
+                >
                 {{ data.dateLabel }}
               </a-descriptions-item>
               <a-descriptions-item>
-                <template #label><span class="flex items-center gap-1.5"><clock :size="14" /> Time</span></template>
+                <template #label
+                  ><span class="flex items-center gap-1.5"><clock :size="14" /> Time</span></template
+                >
                 {{ data.timeLabel ?? 'Any time' }}
               </a-descriptions-item>
               <a-descriptions-item>
-                <template #label><span class="flex items-center gap-1.5"><flag :size="14" /> Priority</span></template>
+                <template #label
+                  ><span class="flex items-center gap-1.5"><flag :size="14" /> Priority</span></template
+                >
                 {{ data.priorityLabel }}
               </a-descriptions-item>
               <a-descriptions-item>
-                <template #label><span class="flex items-center gap-1.5"><folder-open :size="14" /> Project</span></template>
+                <template #label
+                  ><span class="flex items-center gap-1.5"><folder-open :size="14" /> Project</span></template
+                >
                 <router-link v-if="data.project" :to="{ name: 'project', params: { id: data.project.id } }">{{ data.project.name }}</router-link>
                 <span v-else>–</span>
               </a-descriptions-item>
               <a-descriptions-item>
-                <template #label><span class="flex items-center gap-1.5"><user :size="14" /> Author</span></template>
+                <template #label
+                  ><span class="flex items-center gap-1.5"><user :size="14" /> Author</span></template
+                >
                 {{ data.creator?.name }}
               </a-descriptions-item>
             </a-descriptions>
@@ -120,7 +130,12 @@ function remove() {
           </base-card>
           <base-card v-if="data.canEdit" title="Status">
             <a-radio-group :value="data.status" button-style="solid" class="flex" @change="(e) => changeStatus(e.target.value)">
-              <a-radio-button v-for="status in workspace.options.statuses" :key="status.value" :value="status.value" class="flex-1 whitespace-nowrap px-2 text-center">
+              <a-radio-button
+                v-for="status in workspace.options.statuses"
+                :key="status.value"
+                :value="status.value"
+                class="flex-1 whitespace-nowrap px-2 text-center"
+              >
                 {{ status.label }}
               </a-radio-button>
             </a-radio-group>

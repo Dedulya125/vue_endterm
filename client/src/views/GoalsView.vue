@@ -66,7 +66,9 @@ const go = (value) => router.push({ name: 'goals', params: { year: value } })
           <div class="flex items-center gap-6">
             <a-progress type="circle" :percent="data.summary.progress" :size="110" stroke-color="#593BF2" />
             <div class="flex flex-col gap-2 text-sm">
-              <span class="text-ink"><b>{{ data.summary.done }}</b> of {{ data.summary.total }} goals done</span>
+              <span class="text-ink"
+                ><b>{{ data.summary.done }}</b> of {{ data.summary.total }} goals done</span
+              >
               <span class="flex items-center gap-2 text-muted"><span class="size-2 rounded-full bg-[#593BF2]" /> {{ data.summary.active }} in progress</span>
               <span class="flex items-center gap-2 text-muted"><span class="size-2 rounded-full bg-[#F04438]" /> {{ data.summary.missed }} missed</span>
             </div>
@@ -83,7 +85,10 @@ const go = (value) => router.push({ name: 'goals', params: { year: value } })
             :class="month.isCurrent ? 'border-primary bg-primary-50/40' : 'border-line'"
           >
             <div class="flex items-center justify-between">
-              <router-link :to="{ name: 'calendar', query: { view: 'month', month: `${data.year}-${String(month.month).padStart(2, '0')}` } }" class="font-semibold text-ink hover:text-primary">
+              <router-link
+                :to="{ name: 'calendar', query: { view: 'month', month: `${data.year}-${String(month.month).padStart(2, '0')}` } }"
+                class="font-semibold text-ink hover:text-primary"
+              >
                 {{ month.label }}
               </router-link>
               <span v-if="month.summary.total" class="text-xs text-muted">{{ month.summary.done }} of {{ month.summary.total }} done</span>

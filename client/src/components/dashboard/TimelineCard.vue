@@ -33,11 +33,7 @@ const rowHeight = 52
             class="absolute top-0 bottom-0 border-l border-dashed border-line"
             :style="{ left: `${mark.left}%` }"
           />
-          <div
-            v-if="timeline.now"
-            class="absolute -top-2 bottom-0 z-10 border-l-2 border-dashed border-primary"
-            :style="{ left: `${timeline.now.left}%` }"
-          >
+          <div v-if="timeline.now" class="absolute -top-2 bottom-0 z-10 border-l-2 border-dashed border-primary" :style="{ left: `${timeline.now.left}%` }">
             <span class="absolute -top-1.5 -left-[5px] size-2 rounded-full bg-primary" />
           </div>
           <router-link

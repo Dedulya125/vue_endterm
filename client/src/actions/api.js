@@ -1,7 +1,6 @@
 import http from './http'
 
-const clean = (params = {}) =>
-  Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== ''))
+const clean = (params = {}) => Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== ''))
 
 export const authApi = {
   login: (payload) => http.post('/auth/login', payload),

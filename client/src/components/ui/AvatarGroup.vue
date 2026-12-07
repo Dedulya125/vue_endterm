@@ -9,11 +9,7 @@ defineProps({
 </script>
 
 <template>
-  <a-avatar-group
-    :max-count="max"
-    :size="size"
-    :max-style="{ color: '#593BF2', backgroundColor: '#F3F0FF', fontSize: '11px', fontWeight: 600 }"
-  >
+  <a-avatar-group :max-count="max" :size="size" :max-style="{ color: '#593BF2', backgroundColor: '#F3F0FF', fontSize: '11px', fontWeight: 600 }">
     <user-avatar v-for="user in users" :key="user.id" :user="user" :size="size" />
   </a-avatar-group>
 </template>

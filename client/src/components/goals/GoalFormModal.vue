@@ -67,10 +67,24 @@ async function submit() {
 </script>
 
 <template>
-  <a-modal v-model:open="open" :title="isEdit ? 'Edit goal' : 'New goal'" :ok-text="isEdit ? 'Save' : 'Create goal'" :confirm-loading="saving" destroy-on-close @ok="submit">
+  <a-modal
+    v-model:open="open"
+    :title="isEdit ? 'Edit goal' : 'New goal'"
+    :ok-text="isEdit ? 'Save' : 'Create goal'"
+    :confirm-loading="saving"
+    destroy-on-close
+    @ok="submit"
+  >
     <a-form ref="formRef" :model="form" :rules="rules" layout="vertical" class="pt-2">
       <a-form-item label="Period" name="period">
-        <a-segmented v-model:value="form.period" :options="[{ value: 'MONTH', label: 'Month' }, { value: 'YEAR', label: 'Year' }]" block />
+        <a-segmented
+          v-model:value="form.period"
+          :options="[
+            { value: 'MONTH', label: 'Month' },
+            { value: 'YEAR', label: 'Year' },
+          ]"
+          block
+        />
       </a-form-item>
       <a-form-item label="Title" name="title">
         <a-input v-model:value="form.title" v-focus:delay placeholder="Launch the new onboarding" />

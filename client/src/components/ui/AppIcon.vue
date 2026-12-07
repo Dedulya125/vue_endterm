@@ -1,18 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import {
-  AlarmClock,
-  CalendarClock,
-  CircleCheck,
-  CircleDashed,
-  CirclePlus,
-  FolderOpen,
-  ListChecks,
-  Pencil,
-  Target,
-  Users,
-  Circle,
-} from 'lucide-vue-next'
+import { AlarmClock, CalendarClock, CircleCheck, CircleDashed, CirclePlus, FolderOpen, ListChecks, Pencil, Target, Users, Circle } from 'lucide-vue-next'
 
 const props = defineProps({
   name: { type: String, required: true },

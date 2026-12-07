@@ -55,7 +55,14 @@ async function submit() {
 </script>
 
 <template>
-  <a-modal v-model:open="open" :title="isEdit ? 'Edit team' : 'New team'" :ok-text="isEdit ? 'Save' : 'Create'" :confirm-loading="saving" destroy-on-close @ok="submit">
+  <a-modal
+    v-model:open="open"
+    :title="isEdit ? 'Edit team' : 'New team'"
+    :ok-text="isEdit ? 'Save' : 'Create'"
+    :confirm-loading="saving"
+    destroy-on-close
+    @ok="submit"
+  >
     <a-form ref="formRef" :model="form" :rules="rules" layout="vertical" class="pt-2">
       <a-form-item label="Name" name="name">
         <a-input v-model:value="form.name" v-focus:delay placeholder="Design Team" />

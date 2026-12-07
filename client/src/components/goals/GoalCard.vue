@@ -52,7 +52,11 @@ function onMenu({ key }) {
       {{ goal.statusLabel }}
     </span>
     <a-dropdown :trigger="['click']" placement="bottomRight">
-      <button class="-mt-0.5 grid size-7 shrink-0 place-items-center rounded-md border-0 bg-transparent text-muted hover:bg-canvas" aria-label="Goal actions" @click.stop.prevent>
+      <button
+        class="-mt-0.5 grid size-7 shrink-0 place-items-center rounded-md border-0 bg-transparent text-muted hover:bg-canvas"
+        aria-label="Goal actions"
+        @click.stop.prevent
+      >
         <ellipsis-vertical :size="16" />
       </button>
       <template #overlay>

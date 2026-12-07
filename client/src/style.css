@@ -1,9 +1,9 @@
-@import "tailwindcss" important;
-@import "ant-design-vue/dist/reset.css" layer(base);
-@import "@fontsource-variable/geist";
+@import 'tailwindcss' important;
+@import 'ant-design-vue/dist/reset.css' layer(base);
+@import '@fontsource-variable/geist';
 
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 
   --color-primary: #593bf2;
   --color-primary-50: #f3f0ff;
