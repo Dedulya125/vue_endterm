@@ -2,8 +2,6 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import AvatarGroup from '@/components/ui/AvatarGroup.vue'
-import PriorityFlag from '@/components/ui/PriorityFlag.vue'
-import StatusTag from '@/components/ui/StatusTag.vue'
 
 const props = defineProps({
   tasks: { type: Array, default: () => [] },
@@ -65,7 +63,7 @@ const rowProps = (task) => ({
         </div>
       </template>
       <template v-else-if="column.key === 'priority'">
-        <priority-flag :label="record.priorityLabel" :color="record.priorityColor" />
+        <a-tag :color="record.priorityColor" :bordered="false" class="m-0">{{ record.priorityLabel }}</a-tag>
       </template>
       <template v-else-if="column.key === 'date'">
         <span :class="record.isOverdue ? 'font-medium text-[#F04438]' : 'text-muted'">{{ record.dateLabel }}</span>
@@ -78,7 +76,7 @@ const rowProps = (task) => ({
         <avatar-group :users="record.assignees" />
       </template>
       <template v-else-if="column.key === 'status'">
-        <status-tag :label="record.statusLabel" :color="record.statusColor" />
+        <a-tag :color="record.statusColor" :bordered="false" class="m-0">{{ record.statusLabel }}</a-tag>
       </template>
     </template>
   </a-table>

@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router'
 import { Search } from 'lucide-vue-next'
 import { tasksApi } from '@/actions/api'
 import { useRequest } from '@/composables/useRequest'
-import StatusTag from '@/components/ui/StatusTag.vue'
 
 const router = useRouter()
 const input = ref('')
@@ -79,7 +78,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               <span class="block truncate text-sm font-medium text-ink">{{ task.title }}</span>
               <span class="block text-xs text-muted">{{ task.dateLabel }} · {{ task.project?.name ?? 'No project' }}</span>
             </span>
-            <status-tag :label="task.statusLabel" :color="task.statusColor" />
+            <a-tag :color="task.statusColor" :bordered="false" class="m-0">{{ task.statusLabel }}</a-tag>
           </button>
           <button
             v-if="data.total > data.items.length"

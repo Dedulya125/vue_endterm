@@ -1,7 +1,6 @@
 <script setup>
 import { Clock } from 'lucide-vue-next'
 import AvatarGroup from '@/components/ui/AvatarGroup.vue'
-import PriorityFlag from '@/components/ui/PriorityFlag.vue'
 
 defineProps({
   task: { type: Object, required: true },
@@ -28,7 +27,7 @@ defineProps({
     </p>
     <div class="mt-2.5 flex items-center justify-between gap-2">
       <avatar-group :users="task.assignees" :size="22" :max="compact ? 2 : 3" />
-      <priority-flag :label="task.priorityLabel" :color="task.priorityColor" />
+      <a-tag :color="task.priorityColor" :bordered="false" class="m-0">{{ task.priorityLabel }}</a-tag>
     </div>
     <p v-if="!compact && task.project" class="m-0 mt-2 truncate text-[11px] text-muted">{{ task.project.name }}</p>
   </router-link>

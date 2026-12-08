@@ -1,7 +1,6 @@
 <script setup>
 import { CalendarClock } from 'lucide-vue-next'
 import BaseCard from '@/components/ui/BaseCard.vue'
-import PriorityFlag from '@/components/ui/PriorityFlag.vue'
 
 defineProps({
   upcoming: { type: Object, required: true },
@@ -33,7 +32,7 @@ defineProps({
           <span class="rounded-md px-2 py-0.5 text-xs font-medium" :class="item.urgent ? 'bg-[#FFF3EC] text-accent' : 'bg-canvas text-muted'">{{
             item.dueLabel
           }}</span>
-          <priority-flag :label="item.priorityLabel" :color="item.priorityColor" />
+          <a-tag :color="item.priorityColor" :bordered="false" class="m-0">{{ item.priorityLabel }}</a-tag>
         </div>
       </router-link>
     </div>
