@@ -86,7 +86,7 @@ const go = (value) => router.push({ name: 'goals', params: { year: value } })
           >
             <div class="flex items-center justify-between">
               <router-link
-                :to="{ name: 'calendar', query: { view: 'month', month: `${data.year}-${String(month.month).padStart(2, '0')}` } }"
+                :to="{ name: 'calendar', params: { month: `${data.year}-${String(month.month).padStart(2, '0')}` } }"
                 class="font-semibold text-ink hover:text-primary"
               >
                 {{ month.label }}

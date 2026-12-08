@@ -8,7 +8,6 @@ defineProps({
   <div class="overflow-hidden rounded-card border border-line bg-white">
     <div class="flex items-center justify-between border-b border-line px-5 py-3">
       <span class="font-semibold text-ink">{{ month.label }}</span>
-      <span class="text-sm text-muted">{{ month.summary.total }} tasks · {{ month.summary.progress }}% done</span>
     </div>
     <div class="grid grid-cols-7">
       <div v-for="name in month.weekdays" :key="name" class="border-b border-line py-2 text-center text-xs text-muted">{{ name }}</div>
@@ -20,11 +19,8 @@ defineProps({
           class="flex min-h-[116px] flex-col gap-1 border-b border-l border-line p-2 text-ink first:border-l-0 hover:bg-canvas"
           :class="{ 'opacity-45': !cell.inMonth, 'bg-primary-50': cell.isToday }"
         >
-          <span class="flex items-center justify-between">
-            <span class="grid size-6 place-items-center rounded-full text-[13px] font-semibold" :class="cell.isToday ? 'bg-primary text-white' : 'text-ink'">
-              {{ cell.dayNumber }}
-            </span>
-            <span v-if="cell.summary.total" class="text-[11px] text-muted">{{ cell.summary.done }}/{{ cell.summary.total }}</span>
+          <span class="grid size-6 place-items-center rounded-full text-[13px] font-semibold" :class="cell.isToday ? 'bg-primary text-white' : 'text-ink'">
+            {{ cell.dayNumber }}
           </span>
           <span
             v-for="task in cell.tasks"

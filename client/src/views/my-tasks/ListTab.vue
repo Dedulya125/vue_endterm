@@ -16,7 +16,7 @@ const { filters, applied, activeCount, reset } = useQueryFilters({
   status: '',
   priority: '',
   projectId: 0,
-  scope: 'all',
+  scope: '',
   mine: '1',
   page: 1,
   pageSize: 10,
@@ -25,18 +25,16 @@ const { filters, applied, activeCount, reset } = useQueryFilters({
 })
 
 const scopes = [
-  { value: 'all', label: 'All' },
+  { value: '', label: 'All' },
   { value: 'today', label: 'Today' },
   { value: 'upcoming', label: 'Upcoming' },
   { value: 'overdue', label: 'Overdue' },
 ]
 
-const load = () => run({ ...applied.value, scope: applied.value.scope === 'all' ? undefined : applied.value.scope }).catch(() => {})
+const load = () => run(applied.value).catch(() => {})
 onMounted(load)
 watch(applied, load)
 watch(() => tasks.revision, load)
-
-const counts = computed(() => data.value?.statusCounts ?? [])
 
 const pagination = computed(() => {
   if (!data.value) return false
@@ -70,7 +68,7 @@ function onTableChange({ page, pageSize, sort, order }) {
       </div>
     </template>
     <template #extra>
-      <span v-for="item in counts" :key="item.key" class="hidden items-center gap-1.5 text-xs text-muted lg:flex">
+      <span v-for="item in data?.statusCounts" :key="item.key" class="hidden items-center gap-1.5 text-xs text-muted lg:flex">
         <span class="size-2 rounded-full" :style="{ backgroundColor: item.color }" /> {{ item.label }} {{ item.count }}
       </span>
     </template>

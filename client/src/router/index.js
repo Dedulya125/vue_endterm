@@ -29,7 +29,7 @@ const routes = [
       { path: 'list', name: 'my-tasks-list', component: () => import('@/views/my-tasks/ListTab.vue'), meta: { title: 'Task list', tab: 'list' } },
       { path: 'board', name: 'my-tasks-board', component: () => import('@/views/my-tasks/BoardTab.vue'), meta: { title: 'Board', tab: 'board' } },
       {
-        path: 'calendar/:date?',
+        path: 'calendar/:month?',
         name: 'calendar',
         component: () => import('@/views/my-tasks/CalendarTab.vue'),
         meta: { title: 'Calendar', tab: 'calendar' },

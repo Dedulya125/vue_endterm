@@ -23,17 +23,13 @@ const tabs = [
 ]
 
 const active = computed(() => route.meta.tab ?? 'overview')
-
-function newTask() {
-  taskModal.create(route.params.date ? { date: route.params.date } : {})
-}
 </script>
 
 <template>
   <page-header title="My Tasks">
     <template #actions>
       <a-button class="flex items-center gap-1.5" @click="share()"><share-2 :size="15" /> Share Tasks</a-button>
-      <a-button type="primary" class="flex items-center gap-1.5" @click="newTask"><plus :size="16" /> New Task</a-button>
+      <a-button type="primary" class="flex items-center gap-1.5" @click="taskModal.create()"><plus :size="16" /> New Task</a-button>
     </template>
   </page-header>
 

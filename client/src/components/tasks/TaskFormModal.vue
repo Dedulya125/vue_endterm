@@ -95,10 +95,6 @@ async function submit() {
     saving.value = false
   }
 }
-
-function userFilter(input, option) {
-  return option.label.toLowerCase().includes(input.toLowerCase())
-}
 </script>
 
 <template>
@@ -141,7 +137,7 @@ function userFilter(input, option) {
         </a-form-item>
       </div>
       <a-form-item label="Assignees" name="assigneeIds" extra="Leave empty to assign it to yourself">
-        <a-select v-model:value="form.assigneeIds" mode="multiple" :options="workspace.options.users" :filter-option="userFilter" placeholder="Choose people" />
+        <a-select v-model:value="form.assigneeIds" mode="multiple" :options="workspace.options.users" option-filter-prop="label" placeholder="Choose people" />
       </a-form-item>
     </a-form>
   </a-modal>

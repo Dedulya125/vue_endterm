@@ -2,8 +2,6 @@
 defineProps({
   loading: { type: Boolean, default: false },
   error: { type: [Object, Error], default: null },
-  empty: { type: Boolean, default: false },
-  emptyText: { type: String, default: 'Nothing here yet' },
   rows: { type: Number, default: 4 },
   ready: { type: Boolean, default: true },
 })
@@ -19,9 +17,6 @@ defineEmits(['retry'])
   </a-result>
   <a-skeleton v-else-if="loading && !ready" active :paragraph="{ rows }" />
   <a-spin v-else :spinning="loading" :delay="150">
-    <slot v-if="!empty" />
-    <a-empty v-else :description="emptyText" class="py-8">
-      <slot name="empty-action" />
-    </a-empty>
+    <slot />
   </a-spin>
 </template>

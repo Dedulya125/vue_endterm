@@ -2,7 +2,6 @@
 defineProps({
   title: { type: String, default: '' },
   icon: { type: [Object, Function], default: null },
-  bodyClass: { type: String, default: '' },
   flush: { type: Boolean, default: false },
 })
 </script>
@@ -22,7 +21,7 @@ defineProps({
         <slot name="extra" />
       </div>
     </header>
-    <div class="flex-1" :class="[flush ? '' : 'p-5', bodyClass]">
+    <div class="flex-1" :class="{ 'p-5': !flush }">
       <slot />
     </div>
   </section>

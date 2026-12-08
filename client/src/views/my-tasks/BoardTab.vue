@@ -19,7 +19,7 @@ const { filters, applied, activeCount, reset } = useQueryFilters({ search: '', p
 const dragging = ref(null)
 const over = ref(null)
 
-const load = () => run({ ...applied.value }).catch(() => {})
+const load = () => run(applied.value).catch(() => {})
 
 onMounted(load)
 watch(applied, load)

@@ -18,7 +18,7 @@ const route = useRoute()
 const router = useRouter()
 const tasks = useTasksStore()
 const taskModal = useTaskModal()
-const { data, loading, error, run } = useRequest((date, params) => calendarApi.day(date, params))
+const { data, loading, error, run } = useRequest(calendarApi.day)
 const { filters, applied, activeCount, reset } = useQueryFilters({ search: '', status: '', priority: '', projectId: 0 })
 
 const date = computed(() => route.params.date)
@@ -37,10 +37,10 @@ const go = (value) => router.push({ name: 'day', params: { date: value }, query:
   >
     <template #before>
       <router-link
-        :to="{ name: 'calendar', params: { date: data?.week ?? date } }"
+        :to="{ name: 'calendar', params: { month: date.slice(0, 7) } }"
         class="mb-2 inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary"
       >
-        <arrow-left :size="15" /> Back to week
+        <arrow-left :size="15" /> Back to calendar
       </router-link>
     </template>
     <template #actions>

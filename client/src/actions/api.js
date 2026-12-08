@@ -20,7 +20,6 @@ export const tasksApi = {
 }
 
 export const calendarApi = {
-  week: (params) => http.get('/calendar/week', { params: clean(params) }),
   month: (params) => http.get('/calendar/month', { params: clean(params) }),
   day: (date, params) => http.get(`/calendar/day/${date}`, { params: clean(params) }),
 }
